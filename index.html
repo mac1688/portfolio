@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUO SHEN · 施工图深化设计作品集</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* ═══════ RESET ═══════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --font-display:'Cormorant Garamond','Noto Sans SC',serif;
+  --font-body:'DM Sans','Noto Sans SC',sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+  --nav-h:64px;
+}
+html{scroll-behavior:smooth;font-size:16px;scroll-padding-top:var(--nav-h)}
+body{
+  font-family:var(--font-body);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  transition:background 0.8s ease,color 0.8s ease;
+  overflow-x:hidden;
+  background:#0A0A0A;color:#FFFFFF;
+}
+
+/* ═══════ CANVAS BG ═══════ */
+#artCanvas{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  z-index:0;pointer-events:none;opacity:0.35;
+}
+
+/* ═══════ NOISE ═══════ */
+.noise-overlay{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  pointer-events:none;z-index:9999;opacity:0.02;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ═══════ NAV ═══════ */
+.nav{
+  position:fixed;top:0;left:0;width:100%;height:var(--nav-h);
+  background:rgba(10,10,10,0.92);backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(255,255,255,0.06);
+  z-index:10000;display:flex;align-items:center;padding:0 2rem;
+  transition:background 0.8s ease;
+}
+.nav-logo{
+  font-family:var(--font-display);font-weight:700;font-size:1.2rem;
+  color:#C8102E;letter-spacing:-0.01em;margin-right:3rem;
+  white-space:nowrap;
+}
+.nav-links{
+  display:flex;gap:0;list-style:none;overflow-x:auto;
+  scrollbar-width:none;-ms-overflow-style:none;
+}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{
+  display:block;padding:0.5rem 1rem;font-size:0.68rem;
+  font-family:var(--font-mono);text-transform:uppercase;
+  letter-spacing:0.1em;color:rgba(255,255,255,0.5);
+  text-decoration:none;transition:color 0.3s;white-space:nowrap;
+}
+.nav-links a:hover,.nav-links a.active{color:#C8102E}
+.nav-right{display:flex;align-items:center;gap:1rem;margin-left:auto}
+.nav-btn{
+  padding:0.4rem 1rem;background:transparent;border:1px solid rgba(255,255,255,0.2);
+  color:rgba(255,255,255,0.6);cursor:pointer;
+  font-family:var(--font-mono);font-size:0.58rem;text-transform:uppercase;
+  letter-spacing:0.1em;transition:all 0.3s;
+}
+.nav-btn:hover{border-color:#C8102E;color:#C8102E}
+.nav-btn.primary{background:#C8102E;border-color:#C8102E;color:#fff}
+.nav-btn.primary:hover{background:transparent;color:#C8102E}
+
+/* ═══════ PAGE SECTIONS ═══════ */
+.page-section{
+  position:relative;z-index:1;
+  min-height:100vh;display:flex;align-items:center;
+  padding:6rem 2rem;border-bottom:1px solid rgba(255,255,255,0.04);
+}
+.page-section.auto-height{min-height:auto}
+.section-inner{max-width:1400px;margin:0 auto;width:100%}
+
+/* ═══════ HERO ═══════ */
+.hero{padding-top:calc(var(--nav-h) + 4rem);min-height:100vh;display:flex;align-items:center}
+.hero-inner{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.hero-text{}
+.hero-eyebrow{
+  font-family:var(--font-mono);font-size:0.62rem;color:#C8102E;
+  text-transform:uppercase;letter-spacing:0.3em;margin-bottom:1rem;
+}
+.hero-title{
+  font-family:var(--font-display);font-weight:600;font-size:clamp(3.5rem,7vw,7rem);
+  line-height:1.05;letter-spacing:-0.02em;margin-bottom:1.5rem;
+}
+.hero-title .accent{color:#C8102E;font-style:italic}
+.hero-sub{
+  font-size:1.05rem;line-height:1.8;color:rgba(255,255,255,0.55);
+  max-width:520px;margin-bottom:2rem;
+}
+.hero-visual{
+  position:relative;aspect-ratio:4/3;
+  background:linear-gradient(135deg,rgba(200,16,46,0.08),rgba(200,16,46,0.02));
+  border:1px solid rgba(255,255,255,0.06);
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.hero-visual .hv-pattern{
+  position:absolute;inset:0;
+  background:repeating-linear-gradient(45deg,transparent,transparent 8px,rgba(200,16,46,0.04) 8px,rgba(200,16,46,0.04) 9px),repeating-linear-gradient(-45deg,transparent,transparent 8px,rgba(255,255,255,0.02) 8px,rgba(255,255,255,0.02) 9px);
+}
+.hero-visual .hv-text{
+  position:relative;z-index:1;
+  font-family:var(--font-display);font-style:italic;
+  font-size:3rem;color:rgba(255,255,255,0.08);
+  user-select:none;
+}
+
+/* ═══════ STATS STRIP ═══════ */
+.stats-strip{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+  margin:3rem 0;border-top:1px solid rgba(255,255,255,0.06);
+  border-bottom:1px solid rgba(255,255,255,0.06);
+}
+.stat-block{
+  padding:2.5rem 2rem;text-align:center;
+  border-right:1px solid rgba(255,255,255,0.06);
+}
+.stat-block:last-child{border-right:none}
+.stat-num{
+  font-family:var(--font-display);font-weight:700;font-size:3.5rem;
+  background:linear-gradient(135deg,#C8102E,#FF3348);-webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;background-clip:text;
+  line-height:1;
+}
+.stat-lbl{
+  font-family:var(--font-mono);font-size:0.58rem;color:rgba(255,255,255,0.35);
+  text-transform:uppercase;letter-spacing:0.15em;margin-top:0.5rem;
+}
+
+/* ═══════ SECTION HEADING ═══════ */
+.sec-eyebrow{
+  font-family:var(--font-mono);font-size:0.6rem;color:#C8102E;
+  text-transform:uppercase;letter-spacing:0.3em;margin-bottom:0.5rem;text-align:center;
+}
+.sec-heading{
+  font-family:var(--font-display);font-weight:600;font-size:clamp(2.5rem,4.5vw,3.8rem);
+  text-align:center;letter-spacing:-0.01em;margin-bottom:1rem;line-height:1.15;
+}
+.sec-sub{
+  text-align:center;font-size:0.88rem;color:rgba(255,255,255,0.4);
+  max-width:600px;margin:0 auto 3rem;line-height:1.7;
+}
+
+/* ═══════ PORTFOLIO GRID ═══════ */
+.port-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.port-card{
+  position:relative;overflow:hidden;cursor:pointer;
+  border:1px solid rgba(255,255,255,0.06);transition:all 0.4s ease;
+  background:rgba(255,255,255,0.02);
+}
+.port-card:hover{transform:translateY(-6px);border-color:rgba(200,16,46,0.4);box-shadow:0 20px 60px rgba(0,0,0,0.5)}
+.port-card-img{
+  aspect-ratio:4/3;position:relative;overflow:hidden;
+  background:rgba(0,0,0,0.3);
+}
+.port-card-img img{
+  width:100%;height:100%;object-fit:cover;position:absolute;inset:0;
+  transition:transform 0.6s ease;
+}
+.port-card:hover .port-card-img img{transform:scale(1.08)}
+.port-card-img .port-placeholder{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-style:italic;
+  font-size:3rem;color:rgba(255,255,255,0.05);
+}
+.port-card-body{padding:1.3rem}
+.port-card-cat{
+  font-family:var(--font-mono);font-size:0.55rem;color:#C8102E;
+  text-transform:uppercase;letter-spacing:0.15em;margin-bottom:0.3rem;
+}
+.port-card-title{
+  font-family:var(--font-display);font-weight:600;font-size:1.1rem;
+  margin-bottom:0.3rem;line-height:1.2;
+}
+.port-card-desc{
+  font-size:0.7rem;color:rgba(255,255,255,0.35);line-height:1.4;
+}
+
+/* ═══════ PROJECT DETAIL SECTIONS ═══════ */
+.project-detail{
+  display:grid;grid-template-columns:1.2fr 1fr;gap:3rem;align-items:start;
+  padding:4rem 0;
+}
+.project-detail.reverse{grid-template-columns:1fr 1.2fr}
+.project-detail.reverse .proj-info{order:-1}
+.proj-image-wrap{
+  position:relative;overflow:hidden;
+  border:1px solid rgba(255,255,255,0.06);
+}
+.proj-image-wrap img{
+  width:100%;display:block;transition:transform 0.8s ease;
+}
+.proj-image-wrap:hover img{transform:scale(1.03)}
+.proj-info{}
+.proj-cat-tag{
+  display:inline-block;padding:0.3rem 0.9rem;
+  font-family:var(--font-mono);font-size:0.55rem;color:#C8102E;
+  border:1px solid #C8102E;text-transform:uppercase;
+  letter-spacing:0.12em;margin-bottom:1rem;
+}
+.proj-title-lg{
+  font-family:var(--font-display);font-weight:600;font-size:2.8rem;
+  line-height:1.1;margin-bottom:1rem;letter-spacing:-0.01em;
+}
+.proj-desc-lg{font-size:0.9rem;color:rgba(255,255,255,0.5);line-height:1.9;margin-bottom:2rem}
+.proj-meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:2rem}
+.proj-meta-item{}
+.proj-meta-label{
+  font-family:var(--font-mono);font-size:0.52rem;color:rgba(255,255,255,0.3);
+  text-transform:uppercase;letter-spacing:0.12em;margin-bottom:0.2rem;
+}
+.proj-meta-value{font-size:0.8rem}
+
+/* ═══════ DIVIDER ═══════ */
+.section-divider{
+  height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.08),transparent);
+  margin:0;
+}
+
+/* ═══════ ABOUT ═══════ */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.about-visual{
+  aspect-ratio:3/4;position:relative;border:1px solid rgba(255,255,255,0.06);
+  overflow:hidden;background:rgba(255,255,255,0.02);
+}
+.about-visual img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.about-visual .about-placeholder{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-style:italic;
+  font-size:4rem;color:rgba(255,255,255,0.04);
+}
+.about-text-lg{font-size:0.92rem;line-height:2;color:rgba(255,255,255,0.5)}
+.about-text-lg strong{color:#fff}
+.about-text-lg em{color:#C8102E;font-style:normal}
+
+/* ═══════ TIMELINE ═══════ */
+.timeline-wrap{max-width:800px;margin:0 auto;position:relative}
+.timeline-wrap::before{
+  content:'';position:absolute;left:50%;transform:translateX(-50%);
+  top:0;width:1px;height:100%;background:rgba(255,255,255,0.06);
+}
+.tl-item{
+  display:grid;grid-template-columns:1fr 1fr;gap:3rem;
+  margin-bottom:3rem;position:relative;
+}
+.tl-item:nth-child(even){direction:rtl}
+.tl-item:nth-child(even) .tl-content{direction:ltr}
+.tl-dot{
+  position:absolute;left:50%;top:0.5rem;transform:translateX(-50%);
+  width:10px;height:10px;background:#C8102E;border-radius:50%;z-index:1;
+}
+.tl-date{
+  text-align:right;font-family:var(--font-mono);font-size:0.62rem;
+  color:#C8102E;text-transform:uppercase;letter-spacing:0.15em;padding-top:0.3rem;
+}
+.tl-item:nth-child(even) .tl-date{text-align:left}
+.tl-content{
+  padding:1.5rem;border:1px solid rgba(255,255,255,0.06);
+  background:rgba(255,255,255,0.015);transition:border-color 0.3s;
+}
+.tl-content:hover{border-color:rgba(200,16,46,0.3)}
+.tl-content h4{font-family:var(--font-display);font-weight:600;font-size:1.2rem;margin-bottom:0.3rem}
+.tl-content p{font-size:0.72rem;color:rgba(255,255,255,0.4)}
+
+/* ═══════ SKILLS MATRIX ═══════ */
+.skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2rem;max-width:1000px;margin:0 auto}
+.skill-row{display:flex;flex-direction:column;gap:1.5rem}
+.skill-card{
+  padding:1.5rem;border:1px solid rgba(255,255,255,0.06);
+  background:rgba(255,255,255,0.01);transition:border-color 0.3s;
+}
+.skill-card:hover{border-color:rgba(200,16,46,0.3)}
+.skill-card .sk-name{
+  font-family:var(--font-display);font-weight:600;font-size:1.1rem;margin-bottom:0.75rem;
+}
+.skill-bar-wrap{height:3px;background:rgba(255,255,255,0.06);position:relative;overflow:hidden}
+.skill-bar-fill{
+  height:100%;position:absolute;left:0;top:0;
+  background:linear-gradient(90deg,#C8102E,#FF3348);
+  transition:width 1.5s ease;
+}
+.skill-card .sk-pct{
+  font-family:var(--font-mono);font-size:0.7rem;color:#C8102E;
+  margin-top:0.5rem;text-align:right;
+}
+
+/* ═══════ PHILOSOPHY ═══════ */
+.phil-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.phil-card{
+  padding:3rem 2rem;border:1px solid rgba(255,255,255,0.06);
+  text-align:center;transition:all 0.4s ease;background:rgba(255,255,255,0.01);
+}
+.phil-card:hover{transform:translateY(-4px);border-color:rgba(200,16,46,0.3)}
+.phil-card .phil-icon{
+  width:48px;height:48px;margin:0 auto 1.5rem;
+  border:2px solid #C8102E;transform:rotate(45deg);
+}
+.phil-card h4{font-family:var(--font-display);font-weight:600;font-size:1.3rem;margin-bottom:0.8rem}
+.phil-card p{font-size:0.78rem;color:rgba(255,255,255,0.35);line-height:1.7}
+
+/* ═══════ TESTIMONIALS ═══════ */
+.testimonial-carousel{max-width:700px;margin:0 auto;position:relative;text-align:center}
+.testimonial-quote{
+  font-family:var(--font-display);font-style:italic;font-size:2rem;
+  line-height:1.5;margin-bottom:1.5rem;color:rgba(255,255,255,0.7);
+}
+.testimonial-author{font-size:0.8rem;color:#C8102E}
+.testimonial-role{font-size:0.65rem;color:rgba(255,255,255,0.3)}
+.testimonial-dots{display:flex;gap:0.5rem;justify-content:center;margin-top:2rem}
+.testimonial-dot{
+  width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.1);
+  cursor:pointer;transition:background 0.3s;
+}
+.testimonial-dot.active{background:#C8102E}
+
+/* ═══════ SERVICES ═══════ */
+.services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.service-card{
+  padding:2rem 1.5rem;border:1px solid rgba(255,255,255,0.06);
+  text-align:center;transition:all 0.3s ease;
+}
+.service-card:hover{border-color:#C8102E;background:rgba(200,16,46,0.03)}
+.service-card .svc-icon{
+  font-family:var(--font-mono);font-size:1.5rem;color:#C8102E;margin-bottom:1rem;
+}
+.service-card h4{font-family:var(--font-display);font-weight:600;font-size:1rem;margin-bottom:0.5rem}
+.service-card p{font-size:0.7rem;color:rgba(255,255,255,0.35);line-height:1.5}
+
+/* ═══════ BLOG / INSIGHTS ═══════ */
+.insights-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.insight-card{
+  overflow:hidden;border:1px solid rgba(255,255,255,0.06);
+  transition:all 0.3s ease;cursor:pointer;
+}
+.insight-card:hover{transform:translateY(-4px);border-color:rgba(200,16,46,0.3)}
+.insight-card .insight-img{
+  aspect-ratio:16/9;background:rgba(255,255,255,0.02);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-style:italic;
+  font-size:1.5rem;color:rgba(255,255,255,0.05);
+  position:relative;overflow:hidden;
+}
+.insight-card .insight-body{padding:1.2rem}
+.insight-card .insight-date{
+  font-family:var(--font-mono);font-size:0.52rem;color:#C8102E;
+  text-transform:uppercase;letter-spacing:0.1em;
+}
+.insight-card h5{font-family:var(--font-display);font-weight:600;font-size:1rem;margin:0.3rem 0}
+.insight-card p{font-size:0.7rem;color:rgba(255,255,255,0.35);line-height:1.4}
+
+/* ═══════ CONTACT ═══════ */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;max-width:1000px;margin:0 auto;align-items:center}
+.contact-info{}
+.contact-item{
+  display:flex;align-items:center;gap:1rem;padding:1.2rem 0;
+  border-bottom:1px solid rgba(255,255,255,0.06);
+}
+.contact-item:last-child{border-bottom:none}
+.contact-item .ci-icon-w{
+  width:40px;height:40px;border:1px solid rgba(255,255,255,0.1);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-mono);font-size:0.8rem;color:#C8102E;flex-shrink:0;
+}
+.contact-item .ci-text h6{
+  font-family:var(--font-display);font-weight:600;font-size:0.9rem;margin-bottom:0.1rem;
+}
+.contact-item .ci-text p{font-size:0.7rem;color:rgba(255,255,255,0.35)}
+.contact-form{display:flex;flex-direction:column;gap:0.8rem}
+.contact-form input,.contact-form textarea{
+  padding:0.9rem 1rem;background:rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.08);color:#fff;
+  font-family:var(--font-body);font-size:0.8rem;outline:none;
+  transition:border-color 0.3s;
+}
+.contact-form input:focus,.contact-form textarea:focus{border-color:#C8102E}
+.contact-form textarea{min-height:100px;resize:vertical}
+.contact-form button{
+  padding:0.9rem;background:#C8102E;border:none;color:#fff;
+  font-family:var(--font-mono);font-size:0.65rem;text-transform:uppercase;
+  letter-spacing:0.15em;cursor:pointer;transition:opacity 0.3s;
+}
+.contact-form button:hover{opacity:0.85}
+
+/* ═══════ FOOTER ═══════ */
+.footer{
+  position:relative;z-index:1;padding:4rem 2rem 2rem;
+  text-align:center;border-top:1px solid rgba(255,255,255,0.04);
+}
+.footer .ft-logo{
+  font-family:var(--font-display);font-weight:700;font-size:1.5rem;
+  color:#C8102E;margin-bottom:1rem;
+}
+.footer .ft-links{
+  display:flex;gap:2rem;justify-content:center;margin-bottom:2rem;
+  flex-wrap:wrap;
+}
+.footer .ft-links a{
+  font-family:var(--font-mono);font-size:0.6rem;color:rgba(255,255,255,0.3);
+  text-transform:uppercase;letter-spacing:0.12em;text-decoration:none;
+  transition:color 0.3s;
+}
+.footer .ft-links a:hover{color:#C8102E}
+.footer .ft-copy{
+  font-family:var(--font-mono);font-size:0.55rem;color:rgba(255,255,255,0.15);
+}
+
+/* ═══════ VISIT COUNTER + HISTORY ═══════ */
+.visit-indicator{
+  position:fixed;bottom:2rem;left:2rem;z-index:10000;
+  font-family:var(--font-mono);font-size:0.55rem;color:rgba(255,255,255,0.2);
+  text-transform:uppercase;letter-spacing:0.1em;
+}
+
+/* ═══════ THEME SWITCHER ═══════ */
+.theme-switcher{
+  position:fixed;bottom:2rem;right:2rem;z-index:10000;
+  display:flex;gap:0.4rem;background:rgba(0,0,0,0.6);
+  border:1px solid rgba(255,255,255,0.1);padding:0.4rem;border-radius:2px;
+  backdrop-filter:blur(8px);
+}
+.theme-dot{
+  width:16px;height:16px;border-radius:50%;cursor:pointer;
+  transition:transform 0.2s;border:2px solid transparent;
+}
+.theme-dot:hover{transform:scale(1.2)}
+.theme-dot.active{border-color:#fff;box-shadow:0 0 0 2px #000,0 0 0 4px #C8102E}
+.theme-dot.t1{background:linear-gradient(135deg,#C8102E,#0A0A0A 60%)}
+.theme-dot.t2{background:linear-gradient(135deg,#C8102E,#FAFAFA 60%)}
+.theme-dot.t3{background:linear-gradient(135deg,#C8A951,#0B1622 60%)}
+.theme-dot.t4{background:linear-gradient(135deg,#D97A4A,#1C1410 60%)}
+.theme-dot.t5{background:linear-gradient(135deg,#C8102E 30%,#C8A951 70%,#0A0A0A 90%)}
+
+/* ═══════ EDITOR ═══════ */
+.editor-toggle{
+  position:fixed;top:calc(var(--nav-h) + 0.5rem);right:1rem;z-index:10001;
+  width:36px;height:36px;background:#C8102E;border:none;color:#fff;
+  cursor:pointer;font-family:var(--font-mono);font-size:0.55rem;
+  display:flex;align-items:center;justify-content:center;transition:all 0.2s;
+}
+.editor-toggle:hover{opacity:0.8}
+.editor-toggle.active{background:#fff;color:#000}
+
+.editor-panel{
+  position:fixed;top:0;right:-480px;width:460px;height:100vh;
+  background:#0D0D0D;border-left:3px solid #C8102E;
+  z-index:10002;overflow-y:auto;padding:2rem;
+  transition:right 0.35s ease;
+}
+.editor-panel.open{right:0}
+.editor-panel h3{font-family:var(--font-display);font-size:1.5rem;color:#C8102E;margin-bottom:0.3rem}
+.editor-panel .sub{font-family:var(--font-mono);font-size:0.52rem;color:rgba(255,255,255,0.25);text-transform:uppercase;letter-spacing:0.2em;margin-bottom:1.5rem}
+
+.editor-block{margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid rgba(255,255,255,0.06)}
+.editor-block h5{font-family:var(--font-mono);font-size:0.55rem;color:#FF3348;text-transform:uppercase;letter-spacing:0.15em;margin-bottom:1rem}
+.editor-field{margin-bottom:0.6rem}
+.editor-field label{display:block;font-size:0.55rem;color:rgba(255,255,255,0.25);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.2rem}
+.editor-field input,.editor-field textarea{
+  width:100%;padding:0.45rem 0.55rem;background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.08);color:#ddd;
+  font-family:var(--font-body);font-size:0.72rem;outline:none;transition:border-color 0.2s;
+}
+.editor-field input:focus,.editor-field textarea:focus{border-color:#C8102E}
+.editor-field textarea{resize:vertical;min-height:40px}
+.img-up{
+  width:100%;aspect-ratio:4/3;background:rgba(255,255,255,0.03);
+  border:1px dashed rgba(255,255,255,0.1);display:flex;align-items:center;
+  justify-content:center;cursor:pointer;margin-top:0.4rem;overflow:hidden;position:relative;
+}
+.img-up:hover{border-color:#C8102E}
+.img-up.has-img{border-style:solid;border-color:#C8102E}
+.img-up img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.img-up.has-img .up-txt{display:none}
+.img-up .up-txt{font-family:var(--font-mono);font-size:0.5rem;color:rgba(255,255,255,0.15);text-transform:uppercase;letter-spacing:0.1em}
+.img-up input{display:none}
+.editor-actions{display:flex;gap:0.5rem;margin-top:1rem}
+.e-btn{
+  flex:1;padding:0.5rem;border:none;cursor:pointer;
+  font-family:var(--font-mono);font-size:0.55rem;text-transform:uppercase;
+  letter-spacing:0.1em;transition:opacity 0.2s;
+}
+.e-btn:hover{opacity:0.8}
+.e-btn.save{background:#C8102E;color:#fff}
+.e-btn.reset{background:rgba(255,255,255,0.05);color:rgba(255,255,255,0.4);border:1px solid rgba(255,255,255,0.1)}
+
+/* ═══════ EXPORT BAR ═══════ */
+.export-bar{position:fixed;bottom:5rem;right:2rem;z-index:10000;display:flex;flex-direction:column;gap:0.3rem}
+.export-opt{
+  padding:0.5rem 1rem;background:rgba(0,0,0,0.7);border:1px solid rgba(255,255,255,0.1);
+  color:rgba(255,255,255,0.5);cursor:pointer;font-family:var(--font-mono);
+  font-size:0.52rem;text-transform:uppercase;letter-spacing:0.08em;
+  transition:all 0.2s;backdrop-filter:blur(4px);text-align:left;
+}
+.export-opt:hover{border-color:#C8102E;color:#fff}
+
+/* ═══════ TOAST ═══════ */
+.toast{
+  position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);
+  background:#C8102E;color:#fff;padding:0.7rem 2rem;z-index:99999;
+  font-family:var(--font-mono);font-size:0.58rem;text-transform:uppercase;
+  letter-spacing:0.12em;opacity:0;pointer-events:none;transition:opacity 0.3s;
+}
+.toast.show{opacity:1}
+
+/* ═══════ RESPONSIVE ═══════ */
+@media(max-width:1024px){
+  .hero-inner{grid-template-columns:1fr}
+  .port-grid{grid-template-columns:repeat(2,1fr)}
+  .project-detail,.project-detail.reverse{grid-template-columns:1fr}
+  .project-detail.reverse .proj-info{order:0}
+  .about-grid{grid-template-columns:1fr}
+  .skills-grid{grid-template-columns:1fr}
+  .services-grid{grid-template-columns:repeat(2,1fr)}
+  .insights-grid{grid-template-columns:repeat(2,1fr)}
+  .phil-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .tl-item{grid-template-columns:1fr;gap:1rem}
+  .tl-item::before{display:none}
+  .tl-dot{display:none}
+  .tl-date{text-align:left!important}
+  .stats-strip{grid-template-columns:repeat(2,1fr)}
+  .timeline-wrap::before{left:0;transform:none}
+}
+@media(max-width:768px){
+  .nav-links{display:none}
+  .port-grid{grid-template-columns:1fr}
+  .services-grid{grid-template-columns:1fr}
+  .insights-grid{grid-template-columns:1fr}
+  .phil-grid{grid-template-columns:1fr}
+  .hero-title{font-size:2.5rem}
+  .sec-heading{font-size:2rem}
+  .stats-strip{grid-template-columns:1fr 1fr}
+  .editor-panel{width:100vw;right:-100vw}
+  .page-section{padding:4rem 1rem}
+}
+</style>
+</head>
+<body>
+
+<canvas id="artCanvas"></canvas>
+<div class="noise-overlay"></div>
+
+<!-- ═══════════ NAVIGATION ═══════════ -->
+<nav class="nav">
+  <div class="nav-logo">LUO SHEN</div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#hero" class="active">首页 · Home</a></li>
+    <li><a href="#portfolio">作品 · Work</a></li>
+    <li><a href="#about">关于 · About</a></li>
+    <li><a href="#experience">经历 · Experience</a></li>
+    <li><a href="#skills">技能 · Skills</a></li>
+    <li><a href="#philosophy">哲学 · Philosophy</a></li>
+    <li><a href="#services">服务 · Services</a></li>
+    <li><a href="#insights">洞察 · Insights</a></li>
+    <li><a href="#testimonials">评价 · Reviews</a></li>
+    <li><a href="#contact">联系 · Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="nav-btn" onclick="document.getElementById('editorToggle').click()">Editor</button>
+    <button class="nav-btn primary" onclick="exportHTML()">Export</button>
+  </div>
+</nav>
+
+<!-- EDITOR TOGGLE -->
+<button class="editor-toggle" id="editorToggle">ED</button>
+
+<!-- ═══════════ EDITOR PANEL ═══════════ -->
+<div class="editor-panel" id="editorPanel">
+  <h3>Editor</h3>
+  <div class="sub">Content Management System</div>
+  <div id="editorContent"></div>
+  <div class="editor-actions">
+    <button class="e-btn save" onclick="saveAll()">Save All</button>
+    <button class="e-btn reset" onclick="resetAll()">Reset</button>
+  </div>
+</div>
+
+<!-- ═══════════ EXPORT BAR ═══════════ -->
+<div class="export-bar">
+  <button class="export-opt" onclick="exportHTML()">Export HTML</button>
+  <button class="export-opt" onclick="exportPortfolioPDF()">Portfolio PDF</button>
+  <button class="export-opt" onclick="exportResumePDF()">Resume PDF</button>
+</div>
+
+<!-- ═══════════ 1. HERO ═══════════ -->
+<section class="page-section hero" id="hero">
+  <div class="section-inner">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <div class="hero-eyebrow" id="dHeroEyebrow">施工图深化专家 · Construction Drawing Specialist</div>
+        <h1 class="hero-title"><span id="dHeroH1">LUO</span> <span class="accent" id="dHeroH2">SHEN</span></h1>
+        <p class="hero-sub" id="dHeroSub">十二年深耕施工图深化设计。从超高层幕墙到商业综合体，从 CAD 底层图纸到 BIM 全流程协同——每一根线都有它的重量，每一个标注都有它的责任。</p>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap">
+          <button class="nav-btn primary" onclick="document.getElementById('portfolio').scrollIntoView({behavior:'smooth'})">查看作品</button>
+          <button class="nav-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">联系我</button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hv-pattern"></div>
+        <div class="hv-text">精密 · 细节 · 结构</div>
+        <img id="heroImg" src="" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;display:none">
+      </div>
+    </div>
+    <div class="stats-strip" id="statsStrip"></div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════ 2. PORTFOLIO ═══════════ -->
+<section class="page-section auto-height" id="portfolio" style="padding-top:6rem">
+  <div class="section-inner">
+    <div class="sec-eyebrow">精选作品 · Selected Works</div>
+    <h2 class="sec-heading">作品集 · Portfolio</h2>
+    <p class="sec-sub" id="dPortSub">精选六大代表性项目，涵盖效果图深化、施工图、平面系统、幕墙立面、节点构造与大样图全流程。</p>
+    <div class="port-grid" id="portGrid"></div>
+  </div>
+</section>
+
+<div class="section-divider" id="projDetailsDivider"></div>
+
+<!-- Project detail sections will be injected after portfolio -->
+<div id="projDetailSections"></div>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════ 3. ABOUT ═══════════ -->
+<section class="page-section auto-height" id="about" style="padding-top:6rem">
+  <div class="section-inner">
+    <div class="sec-eyebrow">我是谁 · Who I Am</div>
+    <h2 class="sec-heading">关于我 · About</h2>
+    <div class="about-grid">
+      <div class="about-visual" id="aboutVisual">
+        <span class="about-placeholder">PORTRAIT</span>
+      </div>
+      <div class="about-text-lg" id="dAboutText"></div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════ 4. EXPERIENCE ═══════════ -->
+<section class="page-section auto-height" id="experience" style="padding-top:6rem">
+  <div class="section-inner">
+    <div class="sec-eyebrow">职业轨迹 · Career Path</div>
+    <h2 class="sec-heading">工作经历 · Experience</h2>
+    <p class="sec-sub" id="dExpSub">十二年职业生涯，从助理到主创，服务过国内外一线设计事务所。</p>
+    <div class="timeline-wrap" id="timelineWrap"></div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════ 5. SKILLS ═══════════ -->
+<section class="page-section auto-height" id="skills" style="padding-top:6rem">
+  <div class="section-inner">
+    <div class="sec-eyebrow">专业能力 · Expertise</div>
+    <h2 class="sec-heading">技能矩阵 · Skills Matrix</h2>
+    <p class="sec-sub" id="dSkillSub">十二年积累的技术栈，覆盖从方案到施工落地的全周期能力。</p>
+    <div class="skills-grid" id="skillsGrid"></div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════ 6. PHILOSOPHY ═══════════ -->
+<section class="page-section auto-height" id="philosophy" style="padding-top:6rem">
+  <div class="section-inner">
+    <div class="sec-eyebrow">设计哲学 · Design Philosophy</div>
+    <h2 class="sec-heading">设计哲学 · Philosophy</h2>
+    <p class="sec-sub" id="dPhilSub">三条核心信念，定义了每一张图纸的标准。</p>
+    <div class="phil-grid" id="philGrid"></div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════ 7. SERVICES ═══════════ -->
+<section class="page-section auto-height" id="services" style="padding-top:6rem">
+  <div class="section-inner">
+    <div class="sec-eyebrow">服务范围 · What I Offer</div>
+    <h2 class="sec-heading">服务范围 · Services</h2>
+    <p class="sec-sub" id="dSvcSub">从概念方案到施工落地，提供全周期施工图深化设计服务。</p>
+    <div class="services-grid" id="servicesGrid"></div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════ 8. INSIGHTS ═══════════ -->
+<section class="page-section auto-height" id="insights" style="padding-top:6rem">
+  <div class="section-inner">
+    <div class="sec-eyebrow">行业洞察 · Insights</div>
+    <h2 class="sec-heading">行业洞察 · Insights</h2>
+    <p class="sec-sub" id="dInsightSub">关于施工图深化、BIM技术、建筑产业化的思考与分享。</p>
+    <div class="insights-grid" id="insightsGrid"></div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════ 9. TESTIMONIALS ═══════════ -->
+<section class="page-section auto-height" id="testimonials" style="padding-top:6rem">
+  <div class="section-inner">
+    <div class="sec-eyebrow">客户评价 · Client Reviews</div>
+    <h2 class="sec-heading">客户评价 · Testimonials</h2>
+    <p class="sec-sub" id="dTestSub">来自合作事务所与业主的真实反馈。</p>
+    <div class="testimonial-carousel" id="testimonialCarousel"></div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════ 10. CONTACT ═══════════ -->
+<section class="page-section auto-height" id="contact" style="padding-top:6rem">
+  <div class="section-inner">
+    <div class="sec-eyebrow">保持联系 · 联系我</div>
+    <h2 class="sec-heading">联系方式 · Contact</h2>
+    <p class="sec-sub" id="dContactSub">期待与您的合作。无论是项目委托还是技术咨询，欢迎随时联系。</p>
+    <div class="contact-grid" id="contactGrid"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="ft-logo">LUO SHEN</div>
+  <div class="ft-links">
+    <a href="#hero">首页</a><a href="#portfolio">作品</a><a href="#about">关于</a>
+    <a href="#experience">经历</a><a href="#skills">技能</a>
+    <a href="#philosophy">哲学</a><a href="#services">服务</a>
+    <a href="#insights">洞察</a><a href="#testimonials">评价</a><a href="#contact">联系</a>
+  </div>
+  <div class="ft-copy">&copy; 2026 LUO SHEN · Construction Drawing Specialist · All Rights Reserved</div>
+</footer>
+
+<!-- VISIT COUNTER -->
+<div class="visit-indicator" id="visitIndicator"></div>
+
+<!-- THEME SWITCHER -->
+<div class="theme-switcher" id="themeSwitcher">
+  <div class="theme-dot t1 active" data-theme="0" title="暗黑红"></div>
+  <div class="theme-dot t2" data-theme="1" title="极简白"></div>
+  <div class="theme-dot t3" data-theme="2" title="深蓝金"></div>
+  <div class="theme-dot t4" data-theme="3" title="暖棕"></div>
+  <div class="theme-dot t5" data-theme="4" title="渐变混搭"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════ ART CANVAS BACKGROUND ═══════════
+const canvas=document.getElementById('artCanvas');
+const ctx=canvas.getContext('2d');
+let particles=[],w,h;
+
+function resizeCanvas(){w=canvas.width=window.innerWidth;h=canvas.height=window.innerHeight}
+window.addEventListener('resize',resizeCanvas);resizeCanvas();
+
+// Dynamic theme colors for particles
+const themeColors=[
+  ['#C8102E','#8B0E1E','#FF3348','#0A0A0A'],  // dark-red
+  ['#C8102E','#8B0E1E','#E63946','#FAFAFA'],  // white
+  ['#C8A951','#8B7530','#E8CF73','#0B1622'],  // navy-gold
+  ['#D97A4A','#A85A35','#F09860','#1C1410'],  // warm
+  ['#C8102E','#C8A951','#2A9D8F','#0A0A0A'],  // mixed gradient
+];
+let currentThemeIdx=0;
+
+class Particle{
+  constructor(){
+    this.reset();
+  }
+  reset(){
+    this.x=Math.random()*w;this.y=Math.random()*h;
+    this.size=Math.random()*1.8+0.3;
+    this.speedX=(Math.random()-0.5)*0.3;
+    this.speedY=(Math.random()-0.5)*0.3;
+    this.opacity=Math.random()*0.4+0.1;
+    this.color=themeColors[currentThemeIdx][Math.floor(Math.random()*3)];
+    this.life=Math.random()*300+200;
+    this.age=0;
+  }
+  update(){
+    this.x+=this.speedX;this.y+=this.speedY;
+    this.age++;
+    if(this.x<0||this.x>w||this.y<0||this.y>h||this.age>this.life)this.reset();
+  }
+  draw(){
+    ctx.beginPath();ctx.arc(this.x,this.y,this.size,0,Math.PI*2);
+    ctx.fillStyle=this.color;ctx.globalAlpha=this.opacity*(1-this.age/this.life);
+    ctx.fill();
+  }
+}
+
+// Lines connecting nearby particles
+function drawConnections(){
+  for(let i=0;i<particles.length;i++){
+    for(let j=i+1;j<particles.length;j++){
+      const dx=particles[i].x-particles[j].x;
+      const dy=particles[i].y-particles[j].y;
+      const dist=Math.sqrt(dx*dx+dy*dy);
+      if(dist<120){
+        ctx.beginPath();ctx.moveTo(particles[i].x,particles[i].y);
+        ctx.lineTo(particles[j].x,particles[j].y);
+        ctx.strokeStyle=themeColors[currentThemeIdx][0];
+        ctx.globalAlpha=0.03*(1-dist/120);
+        ctx.lineWidth=0.5;ctx.stroke();
+      }
+    }
+  }
+}
+
+for(let i=0;i<80;i++)particles.push(new Particle());
+
+function animate(){
+  ctx.clearRect(0,0,w,h);
+  particles.forEach(p=>{p.update();p.draw();});
+  drawConnections();
+  requestAnimationFrame(animate);
+}
+animate();
+
+// ═══════════ THEME SYSTEM ═══════════
+const themes=[
+  {bg:'#0A0A0A',text:'#FFFFFF',accent:'#C8102E',accentDeep:'#8B0E1E',accentLight:'#FF3348',border:'rgba(255,255,255,0.06)',muted:'rgba(255,255,255,0.35)',cardBg:'rgba(255,255,255,0.02)',navBg:'rgba(10,10,10,0.92)'},
+  {bg:'#FAFAFA',text:'#111111',accent:'#C8102E',accentDeep:'#8B0E1E',accentLight:'#E63946',border:'rgba(0,0,0,0.06)',muted:'rgba(0,0,0,0.35)',cardBg:'rgba(0,0,0,0.01)',navBg:'rgba(250,250,250,0.92)'},
+  {bg:'#0B1622',text:'#E8E3D8',accent:'#C8A951',accentDeep:'#8B7530',accentLight:'#E8CF73',border:'rgba(255,255,255,0.06)',muted:'rgba(232,227,216,0.35)',cardBg:'rgba(255,255,255,0.02)',navBg:'rgba(11,22,34,0.92)'},
+  {bg:'#1C1410',text:'#F0EBE3',accent:'#D97A4A',accentDeep:'#A85A35',accentLight:'#F09860',border:'rgba(255,255,255,0.06)',muted:'rgba(240,235,227,0.35)',cardBg:'rgba(255,255,255,0.02)',navBg:'rgba(28,20,16,0.92)'},
+  {bg:'#0A0A0A',text:'#FFFFFF',accent:'#C8102E',accentDeep:'#C8A951',accentLight:'#2A9D8F',border:'rgba(255,255,255,0.06)',muted:'rgba(255,255,255,0.35)',cardBg:'rgba(255,255,255,0.02)',navBg:'rgba(10,10,10,0.92)'},
+];
+
+function applyTheme(idx){
+  currentThemeIdx=idx;const t=themes[idx];
+  document.body.style.background=t.bg;
+  document.body.style.color=t.text;
+  document.querySelector('.nav').style.background=t.navBg;
+  localStorage.setItem('bf_theme_idx',idx);
+  document.querySelectorAll('.theme-dot').forEach(d=>d.classList.toggle('active',parseInt(d.dataset.theme)===idx));
+  // Update particles
+  particles.forEach(p=>{p.color=themeColors[idx][Math.floor(Math.random()*3)]});
+}
+let savedTheme=parseInt(localStorage.getItem('bf_theme_idx')||'0');
+applyTheme(savedTheme);
+
+document.querySelectorAll('.theme-dot').forEach(d=>{
+  d.addEventListener('click',()=>applyTheme(parseInt(d.dataset.theme)));
+});
+
+// ═══════════ DATA STORE ═══════════
+const SK='bf_v3_data',IK='bf_v3_img';
+const DEFAULT={
+  hero:{eyebrow:'施工图深化专家 \u00b7 Construction Drawing Specialist',h1:'LUO',h2:'SHEN',sub:'十二年深耕施工图深化设计。从超高层幕墙到商业综合体，从 CAD 底层图纸到 BIM 全流程协同——每一根线都有它的重量，每一个标注都有它的责任。'},
+  stats:{years:'12+',projects:'300+',firms:'50+',awards:'18'},
+  portSub:'精选六大代表性项目，涵盖效果图深化、施工图、平面系统、幕墙立面、节点构造与大样图全流程。<br><span style="font-size:0.7rem;opacity:0.5">Six signature projects spanning rendering, construction drawings, floor plans, curtain walls, details & large-scale drawings.</span>',
+  projects:[
+    {cat:'效果图深化',title:'上海金融中心大堂',desc:'超高层大堂空间效果图深化，涵盖天花系统、墙面石材节点、灯光布局。项目面积 1200㎡，层高 18m。',year:'2024',client:'华东建筑设计院',location:'上海',role:'主创深化设计师'},
+    {cat:'施工图',title:'深圳湾壹号裙楼',desc:'高端商业裙楼全专业施工图绘制，含幕墙、室内精装、机电末端协调。建筑面积 85000㎡，关键节点数量超过 200 个。',year:'2024',client:'深圳湾置地',location:'深圳',role:'施工图负责人'},
+    {cat:'平面图',title:'杭州西溪悦榕庄酒店',desc:'五星级度假酒店公区平面系统设计，含大堂、餐厅、SPA、会议中心。总平面面积 35000㎡，功能分区 48 个。',year:'2023',client:'悦榕庄集团',location:'杭州',role:'平面系统主管'},
+    {cat:'立面图',title:'北京CBD核心区塔楼',desc:'超高层甲级写字楼幕墙立面系统深化，单元式幕墙节点设计与立面分格优化。建筑高度 280m，幕墙面积 85000㎡。',year:'2023',client:'中建集团',location:'北京',role:'幕墙深化设计师'},
+    {cat:'节点图',title:'成都太古里旗舰单元',desc:'开放式商业街区幕墙节点深化，含石材幕墙、金属板幕墙、玻璃幕墙收口节点。共计 156 个关键节点。',year:'2024',client:'远洋地产',location:'成都',role:'节点设计主管'},
+    {cat:'大样图',title:'广州K11艺术中心',desc:'艺术商业综合体天花大样图深化，含异形天花GRG节点、灯光集成系统、检修口设计。异形曲面 38 处。',year:'2023',client:'新世界地产',location:'广州',role:'大样图负责人'}
+  ],
+  about:'深耕<span style="color:var(--accent);font-weight:600">施工图深化设计</span>十二年，从 CAD 底层图纸到 BIM 全流程协同，始终站在精度与效率的交汇点上。<br><br>曾服务于多家国内外一线设计事务所，主导过超高层幕墙、大型商业综合体、五星级酒店等项目的施工图体系搭建。擅长从方案概念到施工落地的全周期图纸管理，对节点构造、材料收口、系统集成有深入理解。<br><br>信奉<strong>一张好图胜千言</strong>——每一根线都有它的重量，每一个标注都有它的责任。在毫米级的误差与百米的施工现场之间，图纸是唯一的桥梁。',
+  timeline:[
+    {date:'2023 — Present',company:'华东建筑设计研究院',role:'高级深化设计师 / 项目经理'},
+    {date:'2019 — 2022',company:'KPF 建筑设计事务所',role:'施工图深化主管'},
+    {date:'2016 — 2018',company:'Gensler 上海',role:'施工图设计师'},
+    {date:'2014 — 2015',company:'现代建筑设计集团',role:'助理施工图设计师'},
+    {date:'2012 — 2013',company:'同济大学建筑设计院',role:'实习施工图助理'}
+  ],
+  expSub:'十二年职业生涯，从助理到主创，服务过国内外一线设计事务所。<br><span style="font-size:0.7rem;opacity:0.5">12-year journey from assistant to lead, serving top-tier design firms globally.</span>',
+  skills:[
+    {name:'AutoCAD',pct:'95'},{name:'Revit / BIM',pct:'90'},{name:'节点构造设计',pct:'88'},
+    {name:'幕墙系统深化',pct:'85'},{name:'施工图全流程管理',pct:'92'},{name:'Rhino + Grasshopper',pct:'78'},
+    {name:'Navisworks 碰撞检查',pct:'82'},{name:'Tekla Structures',pct:'70'}
+  ],
+  skillSub:'十二年积累的技术栈，覆盖从方案到施工落地的全周期能力。<br><span style="font-size:0.7rem;opacity:0.5">Full-cycle technical competency from schematic design to construction delivery.</span>',
+  philosophy:[
+    {title:'精度即尊严',desc:'毫米级的误差在施工现场会被放大百倍。每一张图纸都是对施工团队的无言承诺，精度不是追求，是底线。'},
+    {title:'结构叙事',desc:'好的施工图不只是技术文件，而是空间故事的骨架。从节点到系统，层层递进地讲述建造的逻辑。'},
+    {title:'系统思维',desc:'不孤立地画某一张图。幕墙、结构、机电、精装——所有专业在图纸上交汇，协调才是真正的设计。'}
+  ],
+  philSub:'三条核心信念，定义了每一张图纸的标准。<br><span style="font-size:0.7rem;opacity:0.5">Three core principles that define every drawing's standard.</span>',
+  services:[
+    {icon:'◆',title:'施工图深化',desc:'从方案图纸到施工蓝图的全流程深化，含节点设计、材料标注、尺寸校核。'},
+    {icon:'◇',title:'幕墙系统设计',desc:'单元式/框架式幕墙系统深化，含型材选型、热工计算、防水节点。'},
+    {icon:'◎',title:'BIM 建模协同',desc:'Revit 全专业模型搭建，碰撞检查，4D施工模拟。'},
+    {icon:'△',title:'驻场技术服务',desc:'施工现场技术交底、图纸答疑、变更管理、竣工验收配合。'}
+  ],
+  svcSub:'从概念方案到施工落地，提供全周期施工图深化设计服务。<br><span style="font-size:0.7rem;opacity:0.5">Full-cycle construction drawing development from concept to site execution.</span>',
+  insights:[
+    {date:'2025.12',title:'BIM 在施工图深化中的范式转变',desc:'从二维图纸到三维信息模型，施工图深化正在经历一场静默的革命...'},
+    {date:'2025.10',title:'超高层幕墙节点设计的五个关键',desc:'基于280m塔楼项目的实战经验，总结幕墙系统深化的核心要点...'},
+    {date:'2025.08',title:'施工图与方案设计的协同工作流',desc:'如何在保证设计意图的前提下，让施工图真正服务施工现场...'},
+  ],
+  insightSub:'关于施工图深化、BIM技术、建筑产业化的思考与分享。<br><span style="font-size:0.7rem;opacity:0.5">Thoughts on drawing development, BIM technology & construction industrialization.</span>',
+  testimonials:[
+    {quote:'\"Luo Shen\'s construction drawings are the cleanest I\'ve seen in 20 years. Every detail is considered, every dimension verified. A true professional.\"',author:'James Whitfield',role:'KPF 设计总监'},
+    {quote:'\"与罗工合作的项目从未因图纸问题导致返工。他对节点的理解远超行业平均水平，是我们的首选深化合作伙伴。\"',author:'王建国',role:'华东院项目经理'},
+    {quote:'\"The level of precision in his shop drawings saved us at least 15% in construction time. Truly exceptional work.\"',author:'Sarah Chen',role:'Gensler 技术总监'}
+  ],
+  testSub:'来自合作事务所与业主的真实反馈。<br><span style="font-size:0.7rem;opacity:0.5">Genuine feedback from partner firms and project owners.</span>',
+  contact:{email:'luoshen@construction.studio',wechat:'luo_shen_design',phone:'+86 138-0000-0000',location:'Shanghai · China'},
+  contactSub:'期待与您的合作。无论是项目委托还是技术咨询，欢迎随时联系。<br><span style="font-size:0.7rem;opacity:0.5">Looking forward to collaborating. Project commissions or technical consultations — feel free to reach out anytime.</span>'
+};
+
+function ld(){
+  try{const r=localStorage.getItem(SK);if(r)return JSON.parse(r);}catch(e){}
+  return JSON.parse(JSON.stringify(DEFAULT));
+}
+function sd(d){localStorage.setItem(SK,JSON.stringify(d));}
+function li(){
+  try{const r=localStorage.getItem(IK);if(r)return JSON.parse(r);}catch(e){}
+  return {};
+}
+function si(imgs){localStorage.setItem(IK,JSON.stringify(imgs));}
+
+let data=ld(),images=li();
+
+// ═══════════ BROWSING HISTORY ═══════════
+const HK='bf_visit_history';
+function recordVisit(sectionId,sectionName){
+  let history=[];
+  try{history=JSON.parse(localStorage.getItem(HK)||'[]');}catch(e){}
+  history.push({id:sectionId,name:sectionName,time:new Date().toISOString()});
+  if(history.length>100)history=history.slice(-100);
+  localStorage.setItem(HK,JSON.stringify(history));
+  updateVisitIndicator();
+}
+
+function updateVisitIndicator(){
+  let history=[];
+  try{history=JSON.parse(localStorage.getItem(HK)||'[]');}catch(e){}
+  const total=history.length;
+  const last=history[history.length-1];
+  document.getElementById('visitIndicator').textContent=total?`浏览 ${total} 次 · 最后: ${last?last.name:'-'}`:'浏览 0 次';
+}
+updateVisitIndicator();
+
+// Track scroll to record section visits
+const sectionObserver=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      recordVisit(e.target.id,e.target.querySelector('.sec-heading')?.textContent||e.target.id);
+    }
+  });
+},{threshold:0.5});
+
+document.querySelectorAll('.page-section[id]').forEach(s=>sectionObserver.observe(s));
+
+// ═══════════ RENDER ALL ═══════════
+function renderAll(){
+  renderHero();
+  renderStats();
+  renderPortfolio();
+  renderProjectDetails();
+  renderAbout();
+  renderTimeline();
+  renderSkills();
+  renderPhilosophy();
+  renderServices();
+  renderInsights();
+  renderTestimonials();
+  renderContact();
+  updateNavLinks();
+}
+
+function renderHero(){
+  document.getElementById('dHeroEyebrow').textContent=data.hero.eyebrow;
+  document.getElementById('dHeroH1').textContent=data.hero.h1;
+  document.getElementById('dHeroH2').textContent=data.hero.h2;
+  document.getElementById('dHeroSub').textContent=data.hero.sub;
+  const hi=document.getElementById('heroImg');
+  if(images.hero){hi.src=images.hero;hi.style.display='block';}else{hi.style.display='none';}
+}
+
+function renderStats(){
+  const s=data.stats;
+  const labels=['年行业经验 Years','交付项目 Projects','合作事务所 Firms','行业奖项 Awards'];
+  document.getElementById('statsStrip').innerHTML=Object.values(s).map((v,i)=>`
+    <div class="stat-block"><div class="stat-num">${v}</div><div class="stat-lbl">${labels[i]}</div></div>
+  `).join('');
+}
+
+function renderPortfolio(){
+  document.getElementById('dPortSub').textContent=data.portSub;
+  document.getElementById('portGrid').innerHTML=data.projects.map((p,i)=>{
+    const img=images['proj_'+i];
+    return `
+    <div class="port-card" onclick="scrollToProjDetail(${i})">
+      <div class="port-card-img">
+        <div class="port-placeholder">${p.cat.slice(0,4)}</div>
+        ${img?`<img src="${img}" alt="${p.title}" loading="lazy">`:''}
+      </div>
+      <div class="port-card-body">
+        <div class="port-card-cat">${p.cat}</div>
+        <div class="port-card-title">${p.title}</div>
+        <div class="port-card-desc">${p.desc.slice(0,60)}...</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderProjectDetails(){
+  const container=document.getElementById('projDetailSections');
+  container.innerHTML=data.projects.map((p,i)=>{
+    const img=images['proj_'+i];
+    const isRev=i%2===1;
+    return `
+    <section class="page-section auto-height proj-detail-section" id="proj-detail-${i}" style="padding-top:6rem">
+      <div class="section-inner">
+        <div class="project-detail${isRev?' reverse':''}">
+          <div class="proj-image-wrap">
+            ${img?`<img src="${img}" alt="${p.title}" loading="lazy">`:`<div style="aspect-ratio:4/3;background:rgba(255,255,255,0.02);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-style:italic;font-size:2rem;color:rgba(255,255,255,0.04)">${p.cat}</div>`}
+          </div>
+          <div class="proj-info">
+            <div class="proj-cat-tag">${p.cat}</div>
+            <h2 class="proj-title-lg">${p.title}</h2>
+            <p class="proj-desc-lg">${p.desc}</p>
+            <div class="proj-meta-grid">
+              <div class="proj-meta-item"><div class="proj-meta-label">年份 Year</div><div class="proj-meta-value">${p.year}</div></div>
+              <div class="proj-meta-item"><div class="proj-meta-label">客户 Client</div><div class="proj-meta-value">${p.client}</div></div>
+              <div class="proj-meta-item"><div class="proj-meta-label">地点 Location</div><div class="proj-meta-value">${p.location}</div></div>
+              <div class="proj-meta-item"><div class="proj-meta-label">角色 Role</div><div class="proj-meta-value">${p.role}</div></div>
+            </div>
+            <button class="nav-btn" onclick="document.getElementById('portfolio').scrollIntoView({behavior:'smooth'})">返回作品集</button>
+          </div>
+        </div>
+      </div>
+    </section>`;
+  }).join('');
+  // Observe detail sections too
+  document.querySelectorAll('.proj-detail-section').forEach(s=>sectionObserver.observe(s));
+}
+
+function scrollToProjDetail(idx){
+  document.getElementById('proj-detail-'+idx).scrollIntoView({behavior:'smooth'});
+}
+
+function renderAbout(){
+  document.getElementById('dAboutText').innerHTML=data.about;
+  const av=document.getElementById('aboutVisual');
+  if(images.about){
+    av.innerHTML=`<img src="${images.about}" alt="Portrait" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`;
+  }
+}
+
+function renderTimeline(){
+  document.getElementById('dExpSub').innerHTML=data.expSub;
+  document.getElementById('timelineWrap').innerHTML=data.timeline.map((t,i)=>`
+    <div class="tl-item"><div class="tl-date">${t.date}</div><div class="tl-dot"></div>
+    <div class="tl-content"><h4>${t.company}</h4><p>${t.role}</p></div></div>
+  `).join('');
+}
+
+function renderSkills(){
+  document.getElementById('dSkillSub').innerHTML=data.skillSub;
+  const mid=Math.ceil(data.skills.length/2);
+  document.getElementById('skillsGrid').innerHTML=`
+    <div class="skill-row">${data.skills.slice(0,mid).map(s=>`
+      <div class="skill-card"><div class="sk-name">${s.name}</div>
+      <div class="skill-bar-wrap"><div class="skill-bar-fill" style="width:${s.pct}%"></div></div>
+      <div class="sk-pct">${s.pct}%</div></div>`).join('')}</div>
+    <div class="skill-row">${data.skills.slice(mid).map(s=>`
+      <div class="skill-card"><div class="sk-name">${s.name}</div>
+      <div class="skill-bar-wrap"><div class="skill-bar-fill" style="width:${s.pct}%"></div></div>
+      <div class="sk-pct">${s.pct}%</div></div>`).join('')}</div>`;
+}
+
+function renderPhilosophy(){
+  document.getElementById('dPhilSub').innerHTML=data.philSub;
+  document.getElementById('philGrid').innerHTML=data.philosophy.map(p=>`
+    <div class="phil-card"><div class="phil-icon"></div><h4>${p.title}</h4><p>${p.desc}</p></div>
+  `).join('');
+}
+
+function renderServices(){
+  document.getElementById('dSvcSub').innerHTML=data.svcSub;
+  document.getElementById('servicesGrid').innerHTML=data.services.map(s=>`
+    <div class="service-card"><div class="svc-icon">${s.icon}</div><h4>${s.title}</h4><p>${s.desc}</p></div>
+  `).join('');
+}
+
+function renderInsights(){
+  document.getElementById('dInsightSub').innerHTML=data.insightSub;
+  document.getElementById('insightsGrid').innerHTML=data.insights.map(ins=>`
+    <div class="insight-card">
+      <div class="insight-img">${ins.title.slice(0,2)}</div>
+      <div class="insight-body"><div class="insight-date">${ins.date}</div><h5>${ins.title}</h5><p>${ins.desc}</p></div>
+    </div>
+  `).join('');
+}
+
+let testimonialIdx=0;
+function renderTestimonials(){
+  document.getElementById('dTestSub').innerHTML=data.testSub;
+  updateTestimonial();
+}
+function updateTestimonial(){
+  const t=data.testimonials[testimonialIdx];
+  document.getElementById('testimonialCarousel').innerHTML=`
+    <div class="testimonial-quote">${t.quote}</div>
+    <div class="testimonial-author">${t.author}</div>
+    <div class="testimonial-role">${t.role}</div>
+    <div class="testimonial-dots">
+      ${data.testimonials.map((_,i)=>`<div class="testimonial-dot${i===testimonialIdx?' active':''}" onclick="testimonialIdx=${i};updateTestimonial()"></div>`).join('')}
+    </div>`;
+}
+setInterval(()=>{testimonialIdx=(testimonialIdx+1)%data.testimonials.length;updateTestimonial();},6000);
+
+function renderContact(){
+  document.getElementById('dContactSub').innerHTML=data.contactSub;
+  const c=data.contact;
+  const icons=[['@','邮箱 Email',c.email],['#','微信 WeChat',c.wechat],['T','电话 Phone',c.phone],['L','地点 Location',c.location]];
+  document.getElementById('contactGrid').innerHTML=`
+    <div class="contact-info">${icons.map(ic=>`
+      <div class="contact-item"><div class="ci-icon-w">${ic[0]}</div>
+      <div class="ci-text"><h6>${ic[1]}</h6><p>${ic[2]}</p></div></div>`).join('')}</div>
+    <div class="contact-form">
+      <input type="text" placeholder="您的姓名">
+      <input type="email" placeholder="电子邮箱">
+      <textarea placeholder="您的留言"></textarea>
+      <button onclick="showToast('Message sent (demo)')">发送留言</button>
+    </div>`;
+}
+
+// ═══════════ NAV ACTIVE STATE ═══════════
+function updateNavLinks(){
+  const sections=document.querySelectorAll('.page-section[id],.proj-detail-section');
+  const navAs=document.querySelectorAll('.nav-links a');
+  const observer2=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const id=e.target.id.replace('proj-detail-','proj-detail');
+        navAs.forEach(a=>a.classList.remove('active'));
+        const match=document.querySelector(`.nav-links a[href="#${e.target.id}"]`);
+        if(match)match.classList.add('active');
+      }
+    });
+  },{threshold:0.3,rootMargin:'-64px 0px 0px 0px'});
+  sections.forEach(s=>observer2.observe(s));
+}
+
+// ═══════════ EDITOR ═══════════
+function buildEditor(){
+  const c=document.getElementById('editorContent');
+  let h='';
+  // Hero
+  h+=`<div class="editor-block"><h5>Hero</h5>
+    <div class="editor-field"><label>Eyebrow</label><input id="edHeroEye" value="${data.hero.eyebrow}"></div>
+    <div class="editor-field"><label>H1</label><input id="edHeroH1" value="${data.hero.h1}"></div>
+    <div class="editor-field"><label>H2 Accent</label><input id="edHeroH2" value="${data.hero.h2}"></div>
+    <div class="editor-field"><label>Sub</label><textarea id="edHeroSub">${data.hero.sub}</textarea></div>
+    <div class="img-up${images.hero?' has-img':''}" id="upHero"><span class="up-txt">Upload Hero Image</span>${images.hero?`<img src="${images.hero}">`:''}<input type="file" accept="image/*" id="inpHero"></div></div>`;
+
+  // Stats
+  h+=`<div class="editor-block"><h5>Stats</h5>
+    <div class="editor-field"><label>Years</label><input id="edStatY" value="${data.stats.years}"></div>
+    <div class="editor-field"><label>Projects</label><input id="edStatP" value="${data.stats.projects}"></div>
+    <div class="editor-field"><label>Firms</label><input id="edStatF" value="${data.stats.firms}"></div>
+    <div class="editor-field"><label>Awards</label><input id="edStatA" value="${data.stats.awards}"></div></div>`;
+
+  // Projects
+  h+=`<div class="editor-block"><h5>Portfolio Sub</h5><div class="editor-field"><input id="edPortSub" value="${data.portSub}"></div></div>`;
+  data.projects.forEach((p,i)=>{
+    h+=`<div class="editor-block"><h5>Project ${i+1}</h5>
+      <div class="editor-field"><label>Category</label><input class="edP" data-i="${i}" data-f="cat" value="${p.cat}"></div>
+      <div class="editor-field"><label>Title</label><input class="edP" data-i="${i}" data-f="title" value="${p.title}"></div>
+      <div class="editor-field"><label>Description</label><textarea class="edP" data-i="${i}" data-f="desc">${p.desc}</textarea></div>
+      <div class="editor-field"><label>Year</label><input class="edP" data-i="${i}" data-f="year" value="${p.year}"></div>
+      <div class="editor-field"><label>Client</label><input class="edP" data-i="${i}" data-f="client" value="${p.client}"></div>
+      <div class="editor-field"><label>Location</label><input class="edP" data-i="${i}" data-f="location" value="${p.location}"></div>
+      <div class="editor-field"><label>Role</label><input class="edP" data-i="${i}" data-f="role" value="${p.role}"></div>
+      <div class="img-up${images['proj_'+i]?' has-img':''}" id="upProj${i}" data-proj="${i}"><span class="up-txt">Upload Image</span>${images['proj_'+i]?`<img src="${images['proj_'+i]}">`:''}<input type="file" accept="image/*" id="inpProj${i}" data-proj="${i}"></div></div>`;
+  });
+
+  // About
+  h+=`<div class="editor-block"><h5>About</h5>
+    <div class="editor-field"><textarea id="edAbout" rows="4">${data.about}</textarea></div>
+    <div class="img-up${images.about?' has-img':''}" id="upAbout"><span class="up-txt">Upload Portrait</span>${images.about?`<img src="${images.about}">`:''}<input type="file" accept="image/*" id="inpAbout"></div></div>`;
+
+  // Timeline
+  h+=`<div class="editor-block"><h5>Experience</h5>
+    <div class="editor-field"><label>Sub</label><input id="edExpSub" value="${data.expSub}"></div>
+    <div class="editor-field"><label>Timeline (date|company|role per line)</label><textarea id="edTimeline" rows="3">${data.timeline.map(t=>t.date+'|'+t.company+'|'+t.role).join('\n')}</textarea></div></div>`;
+
+  // Skills
+  h+=`<div class="editor-block"><h5>Skills</h5>
+    <div class="editor-field"><label>Sub</label><input id="edSkillSub" value="${data.skillSub}"></div>
+    <div class="editor-field"><label>Skills (name|pct, comma separated)</label><input id="edSkills" value="${data.skills.map(s=>s.name+'|'+s.pct).join(',')}"></div></div>`;
+
+  // Philosophy
+  h+=`<div class="editor-block"><h5>Philosophy</h5>
+    <div class="editor-field"><label>Sub</label><input id="edPhilSub" value="${data.philSub}"></div>
+    <div class="editor-field"><label>1 Title</label><input id="edPhil1T" value="${data.philosophy[0]?.title||''}"></div>
+    <div class="editor-field"><label>1 Desc</label><textarea id="edPhil1D">${data.philosophy[0]?.desc||''}</textarea></div>
+    <div class="editor-field"><label>2 Title</label><input id="edPhil2T" value="${data.philosophy[1]?.title||''}"></div>
+    <div class="editor-field"><label>2 Desc</label><textarea id="edPhil2D">${data.philosophy[1]?.desc||''}</textarea></div>
+    <div class="editor-field"><label>3 Title</label><input id="edPhil3T" value="${data.philosophy[2]?.title||''}"></div>
+    <div class="editor-field"><label>3 Desc</label><textarea id="edPhil3D">${data.philosophy[2]?.desc||''}</textarea></div></div>`;
+
+  // Contact
+  h+=`<div class="editor-block"><h5>Contact</h5>
+    <div class="editor-field"><label>Sub</label><input id="edContactSub" value="${data.contactSub}"></div>
+    <div class="editor-field"><label>Email</label><input id="edConEmail" value="${data.contact.email}"></div>
+    <div class="editor-field"><label>WeChat</label><input id="edConWx" value="${data.contact.wechat}"></div>
+    <div class="editor-field"><label>Phone</label><input id="edConPhone" value="${data.contact.phone}"></div>
+    <div class="editor-field"><label>Location</label><input id="edConLoc" value="${data.contact.location}"></div></div>`;
+
+  c.innerHTML=h;
+  bindEditorEvents();
+}
+
+function bindEditorEvents(){
+  // Image uploads
+  document.querySelectorAll('#editorContent .img-up').forEach(el=>{
+    el.addEventListener('click',function(e){if(e.target.tagName!=='INPUT')this.querySelector('input').click();});
+  });
+
+  function handleImgUpload(inputId,key,updateFn){
+    const inp=document.getElementById(inputId);
+    if(!inp)return;
+    inp.addEventListener('change',function(e){
+      const f=this.files[0];if(!f)return;
+      if(f.size>5*1024*1024){showToast('Max 5MB');return;}
+      const r=new FileReader();
+      r.onload=function(ev){images[key]=ev.target.result;si(images);updateFn();buildEditor();showToast('Image uploaded');};
+      r.readAsDataURL(f);
+    });
+  }
+  handleImgUpload('inpHero','hero',renderHero);
+  handleImgUpload('inpAbout','about',renderAbout);
+  for(let i=0;i<data.projects.length;i++)handleImgUpload('inpProj'+i,'proj_'+i,()=>{renderPortfolio();renderProjectDetails();});
+}
+
+function saveAll(){
+  data.hero.eyebrow=document.getElementById('edHeroEye')?.value||data.hero.eyebrow;
+  data.hero.h1=document.getElementById('edHeroH1')?.value||data.hero.h1;
+  data.hero.h2=document.getElementById('edHeroH2')?.value||data.hero.h2;
+  data.hero.sub=document.getElementById('edHeroSub')?.value||data.hero.sub;
+  data.stats.years=document.getElementById('edStatY')?.value||data.stats.years;
+  data.stats.projects=document.getElementById('edStatP')?.value||data.stats.projects;
+  data.stats.firms=document.getElementById('edStatF')?.value||data.stats.firms;
+  data.stats.awards=document.getElementById('edStatA')?.value||data.stats.awards;
+  data.portSub=document.getElementById('edPortSub')?.value||data.portSub;
+
+  document.querySelectorAll('.edP').forEach(inp=>{
+    const i=parseInt(inp.dataset.i),f=inp.dataset.f;
+    data.projects[i][f]=inp.value;
+  });
+
+  data.about=document.getElementById('edAbout')?.value||data.about;
+  data.expSub=document.getElementById('edExpSub')?.value||data.expSub;
+  const tlRaw=document.getElementById('edTimeline')?.value||'';
+  data.timeline=tlRaw.split('\n').filter(Boolean).map(l=>{const p=l.split('|');return{date:(p[0]||'').trim(),company:(p[1]||'').trim(),role:(p[2]||'').trim()};});
+
+  const skRaw=document.getElementById('edSkills')?.value||'';
+  data.skills=skRaw.split(',').filter(Boolean).map(sp=>{const p=sp.split('|');return{name:(p[0]||'').trim(),pct:(p[1]||'0').trim()};});
+  data.skillSub=document.getElementById('edSkillSub')?.value||data.skillSub;
+
+  data.philSub=document.getElementById('edPhilSub')?.value||data.philSub;
+  data.philosophy=[
+    {title:document.getElementById('edPhil1T')?.value||'',desc:document.getElementById('edPhil1D')?.value||''},
+    {title:document.getElementById('edPhil2T')?.value||'',desc:document.getElementById('edPhil2D')?.value||''},
+    {title:document.getElementById('edPhil3T')?.value||'',desc:document.getElementById('edPhil3D')?.value||''}
+  ];
+
+  data.contactSub=document.getElementById('edContactSub')?.value||data.contactSub;
+  data.contact.email=document.getElementById('edConEmail')?.value||data.contact.email;
+  data.contact.wechat=document.getElementById('edConWx')?.value||data.contact.wechat;
+  data.contact.phone=document.getElementById('edConPhone')?.value||data.contact.phone;
+  data.contact.location=document.getElementById('edConLoc')?.value||data.contact.location;
+
+  sd(data);renderAll();showToast('Saved');
+}
+
+function resetAll(){
+  if(!confirm('Reset all content to default? This cannot be undone.'))return;
+  data=JSON.parse(JSON.stringify(DEFAULT));images={};
+  sd(data);si(images);renderAll();buildEditor();showToast('Reset');
+}
+
+// ═══════════ EXPORT ═══════════
+function getFullStyles(){
+  return document.querySelector('style').textContent;
+}
+
+function buildExportHTML(withEditor=false){
+  const styles=getFullStyles();
+  const themeIdx=currentThemeIdx;
+  const t=themes[themeIdx];
+
+  // Build static content
+  const statsHTML=Object.values(data.stats).map((v,i)=>{
+    const labels=['年行业经验 Years','交付项目 Projects','合作事务所 Firms','行业奖项 Awards'];
+    return `<div class="stat-block"><div class="stat-num">${v}</div><div class="stat-lbl">${labels[i]}</div></div>`;
+  }).join('');
+
+  const portHTML=data.projects.map((p,i)=>{
+    const img=images['proj_'+i];
+    return `<div class="port-card"><div class="port-card-img"><div class="port-placeholder">${p.cat.slice(0,4)}</div>${img?`<img src="${img}" alt="${p.title}">`:''}</div><div class="port-card-body"><div class="port-card-cat">${p.cat}</div><div class="port-card-title">${p.title}</div><div class="port-card-desc">${p.desc.slice(0,60)}...</div></div></div>`;
+  }).join('');
+
+  const projDetailHTML=data.projects.map((p,i)=>{
+    const img=images['proj_'+i];
+    const isRev=i%2===1;
+    return `<section class="page-section auto-height"><div class="section-inner"><div class="project-detail${isRev?' reverse':''}"><div class="proj-image-wrap">${img?`<img src="${img}" alt="${p.title}">`:`<div style="aspect-ratio:4/3;background:rgba(255,255,255,0.02);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:2rem;color:rgba(255,255,255,0.04)">${p.cat}</div>`}</div><div class="proj-info"><div class="proj-cat-tag">${p.cat}</div><h2 class="proj-title-lg">${p.title}</h2><p class="proj-desc-lg">${p.desc}</p><div class="proj-meta-grid"><div class="proj-meta-item"><div class="proj-meta-label">年份 Year</div><div class="proj-meta-value">${p.year}</div></div><div class="proj-meta-item"><div class="proj-meta-label">客户 Client</div><div class="proj-meta-value">${p.client}</div></div><div class="proj-meta-item"><div class="proj-meta-label">地点 Location</div><div class="proj-meta-value">${p.location}</div></div><div class="proj-meta-item"><div class="proj-meta-label">角色 Role</div><div class="proj-meta-value">${p.role}</div></div></div></div></div></div></section>`;
+  }).join('');
+
+  const tlHTML=data.timeline.map(t=>`<div class="tl-item"><div class="tl-date">${t.date}</div><div class="tl-dot"></div><div class="tl-content"><h4>${t.company}</h4><p>${t.role}</p></div></div>`).join('');
+
+  const mid=Math.ceil(data.skills.length/2);
+  const skillsHTML=`<div class="skill-row">${data.skills.slice(0,mid).map(s=>`<div class="skill-card"><div class="sk-name">${s.name}</div><div class="skill-bar-wrap"><div class="skill-bar-fill" style="width:${s.pct}%"></div></div><div class="sk-pct">${s.pct}%</div></div>`).join('')}</div><div class="skill-row">${data.skills.slice(mid).map(s=>`<div class="skill-card"><div class="sk-name">${s.name}</div><div class="skill-bar-wrap"><div class="skill-bar-fill" style="width:${s.pct}%"></div></div><div class="sk-pct">${s.pct}%</div></div>`).join('')}</div>`;
+
+  const philHTML=data.philosophy.map(p=>`<div class="phil-card"><div class="phil-icon"></div><h4>${p.title}</h4><p>${p.desc}</p></div>`).join('');
+
+  const svcHTML=data.services.map(s=>`<div class="service-card"><div class="svc-icon">${s.icon}</div><h4>${s.title}</h4><p>${s.desc}</p></div>`).join('');
+
+  const insHTML=data.insights.map(ins=>`<div class="insight-card"><div class="insight-img">${ins.title.slice(0,2)}</div><div class="insight-body"><div class="insight-date">${ins.date}</div><h5>${ins.title}</h5><p>${ins.desc}</p></div></div>`).join('');
+
+  const testHTML=data.testimonials[0];
+  const testDotsHTML=data.testimonials.map((_,i)=>`<div class="testimonial-dot${i===0?' active':''}"></div>`).join('');
+
+  const cIcons=[['@','Email',data.contact.email],['#','WeChat',data.contact.wechat],['T','Phone',data.contact.phone],['L','Location',data.contact.location]];
+  const contactHTML=`<div class="contact-info">${cIcons.map(ic=>`<div class="contact-item"><div class="ci-icon-w">${ic[0]}</div><div class="ci-text"><h6>${ic[1]}</h6><p>${ic[2]}</p></div></div>`).join('')}</div>`;
+
+  return `<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>${data.hero.h1} ${data.hero.h2} · 作品集</title>
+<style>${styles}</style>
+</head>
+<body style="background:${t.bg};color:${t.text}">
+<canvas id="artCanvas"></canvas><div class="noise-overlay"></div>
+<nav class="nav" style="background:${t.navBg}"><div class="nav-logo">LUO SHEN</div></nav>
+<section class="page-section hero"><div class="section-inner"><div class="hero-inner">
+<div class="hero-text"><div class="hero-eyebrow">${data.hero.eyebrow}</div><h1 class="hero-title">${data.hero.h1} <span class="accent">${data.hero.h2}</span></h1><p class="hero-sub">${data.hero.sub}</p></div>
+<div class="hero-visual"><div class="hv-pattern"></div><div class="hv-text">PRECISION</div>${images.hero?`<img src="${images.hero}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2">`:''}</div>
+</div><div class="stats-strip">${statsHTML}</div></div></section>
+<div class="section-divider"></div>
+<section class="page-section auto-height"><div class="section-inner"><div class="sec-eyebrow">精选作品 · Selected Works</div><h2 class="sec-heading">作品集 · Portfolio</h2><p class="sec-sub">${data.portSub}</p><div class="port-grid">${portHTML}</div></div></section>
+<div class="section-divider"></div>
+${projDetailHTML}
+<div class="section-divider"></div>
+<section class="page-section auto-height"><div class="section-inner"><div class="sec-eyebrow">我是谁 · Who I Am</div><h2 class="sec-heading">关于我 · About</h2><div class="about-grid"><div class="about-visual">${images.about?`<img src="${images.about}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`:'<span class="about-placeholder">PORTRAIT</span>'}</div><div class="about-text-lg">${data.about}</div></div></div></section>
+<div class="section-divider"></div>
+<section class="page-section auto-height"><div class="section-inner"><div class="sec-eyebrow">职业轨迹 · Career Path</div><h2 class="sec-heading">工作经历 · Experience</h2><p class="sec-sub">${data.expSub}</p><div class="timeline-wrap">${tlHTML}</div></div></section>
+<div class="section-divider"></div>
+<section class="page-section auto-height"><div class="section-inner"><div class="sec-eyebrow">专业能力 · Expertise</div><h2 class="sec-heading">技能矩阵 · Skills Matrix</h2><p class="sec-sub">${data.skillSub}</p><div class="skills-grid">${skillsHTML}</div></div></section>
+<div class="section-divider"></div>
+<section class="page-section auto-height"><div class="section-inner"><div class="sec-eyebrow">设计哲学 · Design Philosophy</div><h2 class="sec-heading">设计哲学 · Philosophy</h2><p class="sec-sub">${data.philSub}</p><div class="phil-grid">${philHTML}</div></div></section>
+<div class="section-divider"></div>
+<section class="page-section auto-height"><div class="section-inner"><div class="sec-eyebrow">服务范围 · What I Offer</div><h2 class="sec-heading">服务范围 · Services</h2><p class="sec-sub">${data.svcSub}</p><div class="services-grid">${svcHTML}</div></div></section>
+<div class="section-divider"></div>
+<section class="page-section auto-height"><div class="section-inner"><div class="sec-eyebrow">行业洞察 · Insights</div><h2 class="sec-heading">行业洞察 · Insights</h2><p class="sec-sub">${data.insightSub}</p><div class="insights-grid">${insHTML}</div></div></section>
+<div class="section-divider"></div>
+<section class="page-section auto-height"><div class="section-inner"><div class="sec-eyebrow">客户评价 · Client Reviews</div><h2 class="sec-heading">客户评价 · Testimonials</h2><p class="sec-sub">${data.testSub}</p><div class="testimonial-carousel"><div class="testimonial-quote">${testHTML.quote}</div><div class="testimonial-author">${testHTML.author}</div><div class="testimonial-role">${testHTML.role}</div><div class="testimonial-dots">${testDotsHTML}</div></div></div></section>
+<div class="section-divider"></div>
+<section class="page-section auto-height"><div class="section-inner"><div class="sec-eyebrow">保持联系 · 联系我</div><h2 class="sec-heading">联系方式 · Contact</h2><p class="sec-sub">${data.contactSub}</p><div class="contact-grid">${contactHTML}</div></div></section>
+<footer class="footer"><div class="ft-logo">LUO SHEN</div><div class="ft-copy">&copy; 2026 ${data.hero.h1} ${data.hero.h2} · All Rights Reserved</div></footer>
+<script>const canvas=document.getElementById('artCanvas'),ctx=canvas.getContext('2d');let w,h;function rc(){w=canvas.width=window.innerWidth;h=canvas.height=window.innerHeight}window.addEventListener('resize',rc);rc();const tc=['${themeColors[themeIdx].join("','")}'];class P{constructor(){this.reset()}reset(){this.x=Math.random()*w;this.y=Math.random()*h;this.size=Math.random()*1.8+0.3;this.speedX=(Math.random()-0.5)*0.3;this.speedY=(Math.random()-0.5)*0.3;this.opacity=Math.random()*0.4+0.1;this.color=tc[Math.floor(Math.random()*3)];this.life=Math.random()*300+200;this.age=0}update(){this.x+=this.speedX;this.y+=this.speedY;this.age++;if(this.x<0||this.x>w||this.y<0||this.y>h||this.age>this.life)this.reset()}draw(){ctx.beginPath();ctx.arc(this.x,this.y,this.size,0,Math.PI*2);ctx.fillStyle=this.color;ctx.globalAlpha=this.opacity*(1-this.age/this.life);ctx.fill()}}const particles=[];for(let i=0;i<80;i++)particles.push(new P());function dc(){for(let i=0;i<particles.length;i++){for(let j=i+1;j<particles.length;j++){const dx=particles[i].x-particles[j].x,dy=particles[i].y-particles[j].y,dist=Math.sqrt(dx*dx+dy*dy);if(dist<120){ctx.beginPath();ctx.moveTo(particles[i].x,particles[i].y);ctx.lineTo(particles[j].x,particles[j].y);ctx.strokeStyle=tc[0];ctx.globalAlpha=0.03*(1-dist/120);ctx.lineWidth=0.5;ctx.stroke()}}}}function an(){ctx.clearRect(0,0,w,h);particles.forEach(p=>{p.update();p.draw()});dc();requestAnimationFrame(an)}an();<\/script>
+</body></html>`;
+}
+
+function exportHTML(){
+  const html=buildExportHTML(false);
+  downloadFile(html,`${data.hero.h1}_${data.hero.h2}_Portfolio.html`,'text/html');
+  showToast('HTML exported');
+}
+
+function exportPortfolioPDF(){
+  const html=buildExportHTML(false);
+  const w=window.open('','_blank');
+  w.document.write(html);w.document.close();
+  setTimeout(()=>w.print(),1000);
+  showToast('Print dialog opened');
+}
+
+function exportResumePDF(){
+  const styles=getFullStyles();
+  const t=themes[currentThemeIdx];
+  const projPreviewHTML=data.projects.map((p,i)=>{
+    const img=images['proj_'+i];
+    return `<div style="display:flex;gap:1rem;padding:0.8rem;border:1px solid #ddd;margin-bottom:0.5rem;align-items:center">
+      <div style="width:80px;height:60px;background:#eee;flex-shrink:0;overflow:hidden">${img?`<img src="${img}" style="width:100%;height:100%;object-fit:cover">`:''}</div>
+      <div><strong style="font-size:0.85rem">${p.title}</strong><br><span style="font-size:0.65rem;color:#C8102E">${p.cat}</span><br><span style="font-size:0.7rem;color:#666">${p.desc.slice(0,80)}...</span></div>
+    </div>`;
+  }).join('');
+
+  const tlHTML=data.timeline.map(t=>`<tr><td style="padding:0.3rem 0;font-weight:600;font-size:0.75rem;white-space:nowrap;color:#C8102E">${t.date}</td><td style="padding:0.3rem 0.5rem"><strong>${t.company}</strong></td><td style="padding:0.3rem 0;color:#666;font-size:0.75rem">${t.role}</td></tr>`).join('');
+
+  const skillsHTML=data.skills.map(s=>`<tr><td style="padding:0.2rem 0;font-size:0.75rem">${s.name}</td><td style="padding:0.2rem 0"><div style="height:3px;background:#eee;width:120px"><div style="height:100%;background:#C8102E;width:${s.pct}%"></div></div></td><td style="padding:0.2rem 0;font-size:0.7rem;color:#C8102E;text-align:right">${s.pct}%</td></tr>`).join('');
+
+  const resumeHTML=`<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>${data.hero.h1} ${data.hero.h2} · Resume</title>
+<style>@media print{@page{size:A4;margin:18mm}}body{font-family:'DM Sans','Noto Sans SC',sans-serif;color:#222;line-height:1.6;max-width:800px;margin:0 auto;padding:2rem}
+.resume-header{border-bottom:3px solid #C8102E;padding-bottom:1.5rem;margin-bottom:2rem;display:flex;justify-content:space-between;align-items:flex-start}
+.resume-name{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:600;color:#C8102E}
+.resume-title{font-size:0.8rem;color:#666;text-transform:uppercase;letter-spacing:0.15em}
+.resume-contact{text-align:right;font-size:0.7rem;color:#888}
+.resume-section{margin-bottom:2rem}
+.resume-section h3{font-size:0.7rem;text-transform:uppercase;letter-spacing:0.2em;color:#C8102E;border-bottom:1px solid #ddd;padding-bottom:0.3rem;margin-bottom:1rem}
+.resume-section table{width:100%;border-collapse:collapse}
+.resume-summary{font-size:0.85rem;color:#555;line-height:1.8}</style></head><body>
+<div class="resume-header"><div><div class="resume-name">${data.hero.h1} ${data.hero.h2}</div><div class="resume-title">${data.hero.eyebrow}</div></div><div class="resume-contact">${data.contact.email}<br>${data.contact.phone}<br>${data.contact.location}</div></div>
+<div class="resume-section"><h3>Professional Summary</h3><div class="resume-summary">${data.hero.sub}</div></div>
+<div class="resume-section"><h3>Experience</h3><table>${tlHTML}</table></div>
+<div class="resume-section"><h3>Skills</h3><table>${skillsHTML}</table></div>
+<div class="resume-section"><h3>Selected Projects</h3>${projPreviewHTML}</div>
+</body></html>`;
+
+  const w=window.open('','_blank');
+  w.document.write(resumeHTML);w.document.close();
+  setTimeout(()=>w.print(),1000);
+  showToast('Resume print dialog opened');
+}
+
+function downloadFile(content,filename,mime){
+  const b=new Blob([content],{type:mime});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(b);a.download=filename;
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  URL.revokeObjectURL(a.href);
+}
+
+// ═══════════ EDITOR UI ═══════════
+let editorOpen=false;
+const ep=document.getElementById('editorPanel');
+const et=document.getElementById('editorToggle');
+
+et.addEventListener('click',()=>{
+  editorOpen=!editorOpen;
+  ep.classList.toggle('open',editorOpen);
+  et.classList.toggle('active',editorOpen);
+  if(editorOpen)buildEditor();
+});
+
+// ═══════════ NAV SCROLL SPY ═══════════
+document.querySelectorAll('.nav-links a').forEach(a=>{
+  a.addEventListener('click',function(e){
+    e.preventDefault();
+    const target=document.querySelector(this.getAttribute('href'));
+    if(target)target.scrollIntoView({behavior:'smooth'});
+  });
+});
+
+// ═══════════ TOAST ═══════════
+let tt;
+function showToast(m){
+  const t=document.getElementById('toast');
+  t.textContent=m;t.classList.add('show');
+  clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2000);
+}
+
+// ═══════════ INIT ═══════════
+renderAll();
+buildEditor();
+
+// Record initial visit
+recordVisit('hero','Home');
+</script>
+</body>
+</html>
